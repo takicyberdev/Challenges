@@ -39,7 +39,7 @@ second-request/
 Clone the repository and enter the project directory:
 
 ```bash
-git clone <YOUR-REPOSITORY-URL>/Challenges/SecondRequest
+git clone https://github.com/takicyberdev/Challenges/tree/main/SecondRequest SecondRequest
 cd SecondRequest
 ```
 
