@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Forbidden — Taki Cyber Sword Store{% endblock %}
+{% block content %}
+<div class="status-page">
+    <h1>This area is for administrators only</h1>
+    <p><a href="{{ url_for('index') }}">Back to the store</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,419 @@
+/* ---------------------------------------------------------------------
+   Taki Cyber Sword Store — tokens
+--------------------------------------------------------------------- */
+:root {
+    --bg: #0b0a0d;
+    --surface: #16151a;
+    --surface-raised: #1f1d24;
+    --border: #2a2830;
+    --ink: #ece7e0;
+    --ink-muted: #948f98;
+    --crimson: #b3272c;
+    --crimson-bright: #d33c42;
+    --gold: #c9a227;
+
+    --font-display: "Yuji Mai", serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+}
+
+body {
+    background-image:
+        radial-gradient(ellipse at top, rgba(179, 39, 44, 0.08), transparent 60%),
+        linear-gradient(var(--bg), var(--bg));
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a { color: inherit; }
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    margin: 0 0 0.4em;
+}
+
+/* ---------------------------------------------------------------------
+   Header / nav
+--------------------------------------------------------------------- */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(11, 10, 13, 0.85);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.brand {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+}
+.brand span { color: var(--crimson-bright); }
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    font-size: 0.95rem;
+}
+
+.site-header nav a {
+    text-decoration: none;
+    color: var(--ink-muted);
+    transition: color 0.15s ease;
+}
+.site-header nav a:hover { color: var(--ink); }
+
+.nav-admin { color: var(--gold) !important; }
+
+.nav-form button {
+    background: none;
+    border: none;
+    color: var(--ink-muted);
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+.nav-form button:hover { color: var(--crimson-bright); }
+
+.nav-user {
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+    border-left: 1px solid var(--border);
+    padding-left: 1.25rem;
+}
+
+/* ---------------------------------------------------------------------
+   Flash messages
+--------------------------------------------------------------------- */
+.flash-wrap {
+    max-width: 960px;
+    margin: 1.5rem auto 0;
+    padding: 0 2rem;
+}
+.flash {
+    background: var(--surface-raised);
+    border-left: 3px solid var(--crimson);
+    padding: 0.75rem 1.1rem;
+    margin: 0 0 0.6rem;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+}
+
+/* ---------------------------------------------------------------------
+   Layout shell
+--------------------------------------------------------------------- */
+main {
+    flex: 1;
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+}
+
+.page-header { margin-bottom: 2rem; max-width: 60ch; }
+.page-header h1 { font-size: 2rem; }
+.page-header p { color: var(--ink-muted); }
+
+/* ---------------------------------------------------------------------
+   Hero (homepage)
+--------------------------------------------------------------------- */
+.hero {
+    position: relative;
+    padding: 4rem 1rem 3.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    margin: -2.5rem -2rem 3rem;
+    overflow: hidden;
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(179,39,44,0.10), transparent 70%);
+    pointer-events: none;
+}
+.hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    margin: 0 0 0.5rem;
+    position: relative;
+}
+.hero p {
+    color: var(--ink-muted);
+    font-size: 1.05rem;
+    max-width: 48ch;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* ---------------------------------------------------------------------
+   Sword grid / cards
+--------------------------------------------------------------------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 1.5rem 1.25rem 1.25rem;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.card:hover {
+    border-color: var(--crimson);
+    transform: translateY(-2px);
+}
+
+.card-icon {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+.card-icon img { height: 100%; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.5)); }
+
+.card h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.15rem;
+}
+.card .wielder {
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+    margin: 0 0 0.75rem;
+}
+.price-tag {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    font-size: 0.85rem;
+}
+
+/* ---------------------------------------------------------------------
+   Sword detail page
+--------------------------------------------------------------------- */
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    align-items: center;
+}
+.detail-icon {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+}
+.detail-icon img { height: 100%; max-height: 380px; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.55)); }
+
+.detail-info .wielder-label {
+    color: var(--ink-muted);
+    text-transform: none;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+.detail-info h1 { font-size: 2.4rem; margin-bottom: 0.25rem; }
+.detail-info p.description { color: var(--ink-muted); margin: 1.25rem 0; }
+.detail-info .price-tag { font-size: 1.1rem; padding: 0.35rem 0.9rem; }
+
+.back-link {
+    display: inline-block;
+    color: var(--ink-muted);
+    text-decoration: none;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+.back-link:hover { color: var(--ink); }
+
+@media (max-width: 720px) {
+    .detail { grid-template-columns: 1fr; }
+}
+
+/* ---------------------------------------------------------------------
+   Forms (login, forgot password, reset)
+--------------------------------------------------------------------- */
+.form-card {
+    max-width: 380px;
+    margin: 1.5rem auto 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+}
+.form-card h1 {
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.form-card p.lede {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    text-align: center;
+    margin: -0.75rem 0 1.5rem;
+}
+
+form label {
+    display: block;
+    margin-bottom: 1.1rem;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+}
+form input {
+    display: block;
+    width: 100%;
+    margin-top: 0.4rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 0.65rem 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+}
+form input:focus {
+    outline: none;
+    border-color: var(--crimson);
+}
+
+button[type="submit"], .btn {
+    width: 100%;
+    background: var(--crimson);
+    color: #fff;
+    border: none;
+    padding: 0.75rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+button[type="submit"]:hover, .btn:hover { background: var(--crimson-bright); }
+
+.form-footer-link {
+    text-align: center;
+    margin-top: 1.25rem;
+    font-size: 0.88rem;
+}
+.form-footer-link a {
+    color: var(--ink-muted);
+    text-decoration: underline;
+}
+.form-footer-link a:hover { color: var(--ink); }
+
+/* ---------------------------------------------------------------------
+   Contact
+--------------------------------------------------------------------- */
+.contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    max-width: 480px;
+}
+.contact-card p { margin: 0 0 0.6rem; }
+.contact-card p:last-child { margin-bottom: 0; }
+
+/* ---------------------------------------------------------------------
+   Mailbox
+--------------------------------------------------------------------- */
+.mailbox-meta {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+.mail-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.mail-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border);
+    padding: 1.25rem 1.5rem;
+}
+.mail-subject {
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+}
+.mail-meta {
+    color: var(--ink-muted);
+    font-size: 0.78rem;
+    margin: 0 0 0.9rem;
+}
+.mail-body { color: var(--ink-muted); font-size: 0.92rem; }
+.mail-body a { color: var(--crimson-bright); word-break: break-all; }
+.mail-empty { color: var(--ink-muted); }
+
+/* ---------------------------------------------------------------------
+   Admin / status pages
+--------------------------------------------------------------------- */
+.admin-panel {
+    max-width: 520px;
+    margin: 2rem auto;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--gold);
+    padding: 3rem 2rem;
+}
+.admin-panel h1 { color: var(--gold); }
+.flag {
+    font-family: "Inter", monospace;
+    font-size: 1.15rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 1rem;
+    margin-top: 1.5rem;
+    word-break: break-all;
+    color: var(--gold);
+}
+
+.status-page {
+    max-width: 480px;
+    margin: 3rem auto;
+    text-align: center;
+    color: var(--ink-muted);
+}
+.status-page h1 { color: var(--ink); font-size: 1.8rem; }
+.status-page a { color: var(--crimson-bright); }

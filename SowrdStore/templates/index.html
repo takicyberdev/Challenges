@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <h1>Taki Cyber Sword Store</h1>
+    <p>Legendary blades, one-of-a-kind steel, and a few swords you probably shouldn't unsheathe indoors.</p>
+</section>
+
+<div class="grid">
+    {% for sword in swords %}
+    <a class="card" href="{{ url_for('sword_detail', sword_id=sword['id']) }}">
+        <div class="card-icon">
+            <img src="{{ url_for('static', filename='swords/' + sword['image']) }}" alt="{{ sword['name'] }}">
+        </div>
+        <h2>{{ sword['name'] }}</h2>
+        <p class="wielder">{{ sword['wielder'] }}</p>
+        <span class="price-tag">${{ "{:,}".format(sword['price']) }}</span>
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}

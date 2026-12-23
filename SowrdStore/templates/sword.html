@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ sword['name'] }} — Taki Cyber Sword Store{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('index') }}">&larr; Back to catalog</a>
+
+<div class="detail">
+    <div class="detail-icon">
+        <img src="{{ url_for('static', filename='swords/' + sword['image']) }}" alt="{{ sword['name'] }}">
+    </div>
+    <div class="detail-info">
+        <p class="wielder-label">Wielded by {{ sword['wielder'] }}</p>
+        <h1>{{ sword['name'] }}</h1>
+        <p class="description">{{ sword['description'] }}</p>
+        <span class="price-tag">${{ "{:,}".format(sword['price']) }}</span>
+    </div>
+</div>
+{% endblock %}

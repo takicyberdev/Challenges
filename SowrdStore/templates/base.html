@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Taki Cyber Sword Store{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Yuji+Mai&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('index') }}">Taki<span>Cyber</span>Swords</a>
+        <nav>
+            <a href="{{ url_for('index') }}">Catalog</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('mailbox') }}">Mailbox</a>
+            {% if user %}
+                {% if user['is_admin'] %}<a class="nav-admin" href="{{ url_for('admin') }}">Admin</a>{% endif %}
+                <form action="{{ url_for('logout') }}" method="post" class="nav-form">
+                    <button type="submit">Log out</button>
+                </form>
+                <span class="nav-user">{{ user['email'] }}</span>
+            {% else %}
+                <a href="{{ url_for('login') }}">Log in</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-wrap">
+                {% for m in messages %}<p class="flash">{{ m }}</p>{% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; Taki Cyber Sword Store. Blades ship in 5&ndash;7 business days, cursed ones a little slower.</p>
+    </footer>
+</body>
+</html>

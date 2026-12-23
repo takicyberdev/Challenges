@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Mailbox — Taki Cyber Sword Store{% endblock %}
+{% block content %}
+<section class="page-header">
+    <h1>Mailbox</h1>
+    <p class="mailbox-meta">{{ player_email }}</p>
+</section>
+
+{% if mails %}
+<ul class="mail-list">
+    {% for mail in mails %}
+    <li class="mail-item">
+        <p class="mail-subject">{{ mail['subject'] }}</p>
+        <p class="mail-meta">{{ mail['created_at'] }}</p>
+        <div class="mail-body">{{ mail['body']|safe }}</div>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="mail-empty">No mail yet.</p>
+{% endif %}
+{% endblock %}
